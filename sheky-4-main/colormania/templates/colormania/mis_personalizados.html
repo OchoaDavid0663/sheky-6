@@ -1,0 +1,46 @@
+{% extends "colormania/base.html" %}
+{% load static %}
+
+{% block title %}Mis Personalizados • COLORMANIA{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="bobby display-3 text-center mb-5" style="color: #ff0088;">
+        MIS PERSONALIZADOS
+    </h1>
+
+    {% if personalizados %}
+    <div class="row g-4">
+        {% for p in personalizados %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-lg h-100" style="border-radius: 25px; overflow: hidden;">
+                {% if p.pintura.foto_pintura %}
+                    <img src="{{ p.pintura.foto_pintura.url }}" class="card-img-top" style="height: 220px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body text-center p-4">
+                    <h5 class="bobby text-dark">{{ p.pintura.nombre }}</h5>
+                    <div class="mx-auto mb-3 rounded-circle d-inline-block" 
+                         style="background-color: #ffffff; width: 100px; height: 100px; 
+                                border: 6px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    </div>
+                    <p class="fs-4 bobby mt-3">{{ p.color }}</p>
+                    <button class="btn btn-success rounded-pill px-4 mt-3">
+                        Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-heart-broken fa-5x text-muted mb-4"></i>
+        <h3 class="text-muted bobby">Aún no has personalizado nada...</h3>
+        <a href="{% url 'ver_pinturas' %}" class="btn btn-lg rounded-pill shadow-lg mt-4 bobby"
+           style="background: linear-gradient(135deg, #ff0088, #64c1ff); color: white;">
+           ¡Personaliza tu primera pintura!
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

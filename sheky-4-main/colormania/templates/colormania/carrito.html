@@ -1,0 +1,67 @@
+{% extends "colormania/base.html" %}
+{% block title %}Mi Carrito • COLORMANIA{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <h1 class="bobby display-3 text-center mb-5" style="color: #ff0088;">
+        MI CARRITO
+    </h1>
+
+    {% if carrito %}
+    <div class="row">
+        <div class="col-lg-8">
+            {% for i, item in carrito|enumerate %}
+            <div class="card mb-3 shadow-lg border-0" style="border-radius: 25px; overflow: hidden;">
+                <div class="row g-0 align-items-center">
+                    {% if item.foto %}
+                    <div class="col-3">
+                        <img src="{{ item.foto }}" class="img-fluid rounded-start" style="height: 150px; object-fit: cover;">
+                    </div>
+                    {% endif %}
+                    <div class="col">
+                        <div class="card-body">
+                            <h5 class="bobby">{{ item.nombre }}</h5>
+                            {% if item.color %}
+                            <p class="mb-1">
+                                <span class="badge" style="background: #ffffff; color: white; padding: 8px 15px;">
+                                    {{ item.color }}
+                                </span>
+                            </p>
+                            {% endif %}
+                            <p class="fs-4 bobby text-danger">${{ item.precio }} × {{ item.cantidad }} = ${{ item.precio|floatformat:2|multiply:item.cantidad }}</p>
+                            <a href="{% url 'eliminar_del_carrito' i %}" class="btn btn-danger btn-sm rounded-pill">
+                                Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-lg sticky-top" style="top: 100px; border-radius: 25px;">
+                <div class="card-body text-center p-5">
+                    <h3 class="bobby" style="color: #ff0088;">TOTAL: ${{ total|floatformat:2 }}</h3>
+                    <a href="#" class="btn btn-success btn-lg rounded-pill px-5 mt-4 shadow-lg bobby">
+                        PROCEDER AL PAGO
+                    </a>
+                    <a href="{% url 'vaciar_carrito' %}" class="btn btn-outline-danger btn-lg rounded-pill px-5 mt-3">
+                        Vaciar Carrito
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+        <h3 class="text-muted bobby">Tu carrito está vacío</h3>
+        <a href="{% url 'ver_pinturas' %}" class="btn btn-lg rounded-pill shadow-lg mt-4 bobby"
+           style="background: linear-gradient(135deg, #ff0088, #64c1ff); color: white;">
+           ¡Empieza a comprar!
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
